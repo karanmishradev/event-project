@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Technical Help Desk - Event Management System</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-logo-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="17" rx="3.5" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M8 2V5M16 2V5M3 9H21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8.5 14.5L11 17L16 12" stroke="#CCFBF1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Event Management System</span>
+        <span class="brand-sub">Technical Help &amp; Support</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="create-event.html">Create Event</a></li>
+      <li><a href="help.html" class="active">Tech Help</a></li>
+      <li><a href="login.html" id="nav-login" class="nav-cta">Login / Register</a></li>
+      <li><a href="dashboard.html" id="nav-dashboard" class="hidden">Dashboard</a></li>
+      <li><a href="#" id="nav-logout" class="hidden btn-logout">Logout</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+  </nav>
+
+  <div class="page-header">
+    <h1><i class="fas fa-headset"></i> Technical Help &amp; Support Desk</h1>
+    <p>Facing issues with QR Attendance, Online Payment, Registration ID, or Event Creation? We are here to help.</p>
+  </div>
+
+  <!-- QUICK HELP TOPICS -->
+  <div class="help-quick-cards">
+    <div class="help-topic">
+      <i class="fas fa-qrcode"></i>
+      <h4>QR Attendance &amp; Leave</h4>
+      <p>Issues scanning QR at campus gate or marking Leave after event ends.</p>
+    </div>
+    <div class="help-topic">
+      <i class="fas fa-credit-card"></i>
+      <h4>Payment &amp; Refunds</h4>
+      <p>UPI/Card payment pending, transaction ID missing, or cancellation refund.</p>
+    </div>
+    <div class="help-topic">
+      <i class="fas fa-id-card"></i>
+      <h4>Student Reg ID &amp; Course</h4>
+      <p>Correction in Registration ID, Course, Year, or LPU/DU/IIT Mumbai tag.</p>
+    </div>
+    <div class="help-topic">
+      <i class="fas fa-bug"></i>
+      <h4>Technical Bug / Error</h4>
+      <p>Page loading issue, browser error, or organizer dashboard access.</p>
+    </div>
+  </div>
+
+  <!-- HELP FORM + FAQ -->
+  <div class="help-grid">
+    <!-- SUBMIT TICKET -->
+    <div class="help-card" id="ticket-form">
+      <h2 style="margin-bottom:0.4rem;"><i class="fas fa-life-ring" style="color:var(--primary)"></i> Submit a Technical Support Ticket</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;">Admin &amp; tech team review tickets directly in the Admin Panel.</p>
+
+      <form onsubmit="submitHelpTicket(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="help-name" placeholder="e.g. Aarav Sharma" required/>
+          </div>
+          <div class="form-group">
+            <label>Registration ID / Email *</label>
+            <input type="text" id="help-contact" placeholder="e.g. LPU12204512 or email" required/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Problem Category *</label>
+            <select id="help-category" required>
+              <option value="QR Attendance / Leave">QR Code Entry / Leave Issue</option>
+              <option value="Payment Gateway">Payment Gateway / Transaction Issue</option>
+              <option value="Student Profile / Reg ID">Registration ID / Course / Year Update</option>
+              <option value="Event Hosting">Event Creation / Organizer Issue</option>
+              <option value="Technical Bug">Other Technical Problem</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Urgency</label>
+            <select id="help-priority">
+              <option value="Normal">Normal</option>
+              <option value="High">High (Event Today)</option>
+              <option value="Urgent">Urgent (Gate Entry / Payment)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Describe the Technical Problem *</label>
+          <textarea id="help-desc" rows="4" placeholder="Mention your Event Name, Booking ID, or error details..." required></textarea>
+        </div>
+
+        <div id="help-success" class="success-msg hidden"></div>
+
+        <button type="submit" class="btn btn-primary full-width">
+          <i class="fas fa-paper-plane"></i> Submit Help Request
+        </button>
+      </form>
+
+      <div style="margin-top:2rem;">
+        <h3 style="margin-bottom:0.85rem;font-size:1.05rem;">Recent Support Tickets</h3>
+        <div id="help-tickets-list" class="bookings-container"></div>
+      </div>
+    </div>
+
+    <!-- FAQ & DIRECT CONTACT -->
+    <div class="help-card" id="faq">
+      <h2 style="margin-bottom:1rem;"><i class="fas fa-circle-question" style="color:var(--secondary)"></i> Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">1. How does QR Entry Attendance &amp; Leave work?</div>
+        <div class="faq-a">After booking any event, open <strong>Dashboard → My Bookings → View QR Pass</strong>. Show the QR code at entry to mark <strong>Checked In (Present)</strong>. Once the event finishes, scan/click Leave to record your <strong>Completed &amp; Left</strong> timestamp.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">2. Which payment methods are supported?</div>
+        <div class="faq-a">Our built-in Payment Gateway supports <strong>UPI / QR Pay</strong>, <strong>Credit / Debit Cards</strong>, and <strong>NetBanking</strong>. Free campus events issue an instant QR pass with ₹0 payment.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">3. How does Admin verify student Course &amp; Year?</div>
+        <div class="faq-a">During registration, students enter their <strong>Registration ID, Course, Academic Year, and College</strong>. Admins can filter all registered students yearly-wise and course-wise in the Admin Panel.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">4. Can I host an event for LPU, DU, or IIT Mumbai?</div>
+        <div class="faq-a">Yes! Sign in and visit <strong>Create Event</strong>, select your Campus/Institution and one of the 15 supported Indian cities (10 Major + 5 Sub-Medium cities).</div>
+      </div>
+
+      <div style="margin-top:1.5rem;padding:1.15rem;background:var(--primary-soft);border-radius:14px;border:1px solid #C7D2FE;">
+        <h4 style="color:var(--primary);margin-bottom:0.35rem;"><i class="fas fa-phone-volume"></i> Campus Tech Helpline</h4>
+        <p style="font-size:0.86rem;color:var(--text-secondary);">
+          Email: <strong>support@ems-india.edu</strong><br/>
+          Hours: 9:00 AM – 9:00 PM IST (All Event Days)
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <div class="brand-logo-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="17" rx="3.5" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M8 2V5M16 2V5M3 9H21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              <path d="M8.5 14.5L11 17L16 12" stroke="#CCFBF1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Event Management System</span>
+            <span class="brand-sub">Campus &amp; City Portal</span>
+          </div>
+        </div>
+        <p>24/7 technical assistance for students, organizers, and university admins.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html"><i class="fas fa-chevron-right"></i> Home</a>
+        <a href="events.html"><i class="fas fa-chevron-right"></i> Events</a>
+        <a href="dashboard.html"><i class="fas fa-chevron-right"></i> Dashboard</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="help.html"><i class="fas fa-headset"></i> Technical Help</a>
+        <a href="login.html"><i class="fas fa-user"></i> Student Login</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn ig"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-btn tw"><i class="fab fa-twitter"></i> Twitter</a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn fb"><i class="fab fa-facebook-f"></i> Facebook</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 Event Management System. All rights reserved.</p>
+  </footer>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    function getHelpTickets() {
+      return JSON.parse(localStorage.getItem('helpTickets')) || [];
+    }
+
+    function renderHelpTickets() {
+      const list = document.getElementById('help-tickets-list');
+      const tickets = getHelpTickets();
+      if (tickets.length === 0) {
+        list.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">No technical help tickets submitted yet.</p>';
+        return;
+      }
+      list.innerHTML = tickets.slice().reverse().slice(0, 5).map(t => `
+        <div class="booking-item" style="padding:1rem;">
+          <div class="booking-info">
+            <h4>${t.id} — ${t.category}</h4>
+            <p><strong>${t.name}</strong> (${t.contact}) · Priority: ${t.priority}</p>
+            <p>${t.description}</p>
+          </div>
+          <div>
+            <span class="ticket-status-pill ${t.status === 'Resolved' ? 'ticket-resolved' : 'ticket-open'}">${t.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitHelpTicket(e) {
+      e.preventDefault();
+      const name = document.getElementById('help-name').value.trim();
+      const contact = document.getElementById('help-contact').value.trim();
+      const category = document.getElementById('help-category').value;
+      const priority = document.getElementById('help-priority').value;
+      const description = document.getElementById('help-desc').value.trim();
+
+      const tickets = getHelpTickets();
+      const newTicket = {
+        id: 'HELP-' + Math.floor(1000 + Math.random() * 9000),
+        name, contact, category, priority, description,
+        status: 'Open',
+        createdAt: new Date().toISOString()
+      };
+      tickets.push(newTicket);
+      localStorage.setItem('helpTickets', JSON.stringify(tickets));
+
+      const suc = document.getElementById('help-success');
+      suc.textContent = `Support Ticket ${newTicket.id} submitted! Our technical team will resolve it shortly.`;
+      suc.classList.remove('hidden');
+
+      document.getElementById('help-desc').value = '';
+      renderHelpTickets();
+      showToast(`Ticket ${newTicket.id} created`, 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateNavUI();
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (user) {
+        document.getElementById('help-name').value = user.name || '';
+        document.getElementById('help-contact').value = user.regId ? `${user.regId} (${user.email})` : user.email;
+      }
+      renderHelpTickets();
+      document.getElementById('hamburger').addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.toggle('open');
+      });
+    });
+  </script>
+</body>
+</html>

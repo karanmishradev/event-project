@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login / Student Register - Event Management System</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="auth-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <div class="brand-logo-wrap">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="4" width="18" height="17" rx="3.5" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M8 2V5M16 2V5M3 9H21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8.5 14.5L11 17L16 12" stroke="#CCFBF1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">Event Management System</span>
+        <span class="brand-sub">Campus &amp; City Portal</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="help.html">Tech Help</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Student / User Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+        <h2>Welcome Back</h2>
+        <p class="auth-sub">Sign in to access your QR passes, bookings, or Admin Panel</p>
+
+        <div class="form-group">
+          <label><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="login-email" placeholder="your@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-lock"></i> Password</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" placeholder="••••••••" required/>
+            <i class="fas fa-eye toggle-pass" onclick="togglePass('login-password')"></i>
+          </div>
+        </div>
+
+        <div id="login-error" class="error-msg hidden"></div>
+
+        <button type="submit" class="btn btn-primary full-width">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+
+        <div style="margin-top:1.25rem;padding:0.9rem;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;font-size:0.82rem;color:var(--text-secondary);">
+          <strong>Quick Demo Credentials:</strong><br/>
+          Admin: <code>admin@ems.in</code> / <code>admin123</code><br/>
+          Student: <code>aarav@lpu.in</code> / <code>student123</code>
+        </div>
+
+        <p class="switch-text">New student or organizer? <a onclick="switchTab('register')">Register Here</a></p>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <h2>Create Account</h2>
+        <p class="auth-sub">Register with your student details for QR attendance tracking</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Full Name *</label>
+            <input type="text" id="reg-name" placeholder="e.g. Aarav Sharma" required/>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-id-card"></i> Registration ID *</label>
+            <input type="text" id="reg-regid" placeholder="e.g. LPU12204512" required/>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-book-open"></i> Course *</label>
+            <select id="reg-course" required>
+              <option value="B.Tech CSE">B.Tech CSE</option>
+              <option value="B.Tech IT">B.Tech IT</option>
+              <option value="B.Tech ECE">B.Tech ECE</option>
+              <option value="BCA">BCA</option>
+              <option value="MCA">MCA</option>
+              <option value="MBA">MBA</option>
+              <option value="BBA">BBA</option>
+              <option value="B.Com">B.Com</option>
+              <option value="B.Sc">B.Sc</option>
+              <option value="BA">BA</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-graduation-cap"></i> Academic Year *</label>
+            <select id="reg-year" required>
+              <option value="1st Year">1st Year</option>
+              <option value="2nd Year">2nd Year</option>
+              <option value="3rd Year">3rd Year</option>
+              <option value="4th Year">4th Year</option>
+              <option value="PG / Alumni">PG / Alumni</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-university"></i> College / Institution *</label>
+            <select id="reg-college" required>
+              <option value="LPU">LPU (Lovely Professional University)</option>
+              <option value="DU">Delhi University (DU)</option>
+              <option value="IIT Mumbai">IIT Mumbai (Bombay)</option>
+              <option value="Other College">Other College / Organization</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-user-tag"></i> Account Role *</label>
+            <select id="reg-role">
+              <option value="student">Student / Attendee</option>
+              <option value="organizer">Event Organizer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email *</label>
+            <input type="email" id="reg-email" placeholder="your@email.com" required/>
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Password *</label>
+            <div class="password-wrap">
+              <input type="password" id="reg-password" placeholder="Min 6 characters" required/>
+              <i class="fas fa-eye toggle-pass" onclick="togglePass('reg-password')"></i>
+            </div>
+          </div>
+        </div>
+
+        <div id="reg-error" class="error-msg hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">
+          <i class="fas fa-user-plus"></i> Complete Registration
+        </button>
+        <p class="switch-text">Already registered? <a onclick="switchTab('login')">Login</a></p>
+      </form>
+    </div>
+
+    <div class="auth-banner">
+      <div class="banner-content">
+        <div class="banner-icon"><i class="fas fa-qrcode"></i></div>
+        <h2>Event Management System</h2>
+        <ul>
+          <li><i class="fas fa-check-circle"></i> Unique QR pass for Entry &amp; Leave</li>
+          <li><i class="fas fa-check-circle"></i> LPU, DU &amp; IIT Mumbai campus fests</li>
+          <li><i class="fas fa-check-circle"></i> Course &amp; Year-wise admin analytics</li>
+          <li><i class="fas fa-check-circle"></i> UPI, Card &amp; NetBanking checkout</li>
+          <li><i class="fas fa-check-circle"></i> 24/7 Technical Help Desk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.getElementById('login-form').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('register-form').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+      document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+    }
+
+    function togglePass(id) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    if (localStorage.getItem('currentUser')) {
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</body>
+</html>
